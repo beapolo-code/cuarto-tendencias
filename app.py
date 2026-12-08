@@ -146,7 +146,7 @@ LANDING_HTML = """<!DOCTYPE html>
       </div>
       <div class="item">
         <span class="label">GHCR</span>
-        <strong>ghcr.io/byronmoreno/landing:1.0.0</strong>
+        <strong>ghcr.io/beapolo-code/cuarto-tendencias:1.0.0</strong>
       </div>
       <div class="item">
         <span class="label">Docker Swarm</span>

@@ -2,9 +2,9 @@ version: "3.8"
 
 services:
   web:
-    image: ghcr.io/byronmoreno/landing:1.0.0
+    image: ghcr.io/beapolo-code/cuarto-tendencias:1.0.0
     ports:
-      - "80:8000"
+      - "80:5000"
     deploy:
       replicas: 1
       restart_policy:
