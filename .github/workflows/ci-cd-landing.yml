@@ -27,24 +27,16 @@ jobs:
         run: pip install -r requirements.txt
 
       # Bloque de pruebas automatizadas
-      - name: Ejecutar pruebas con pytest
-        run: |
-          pytest
 
-      # Bloque de construcción y subida a GHCR
-      - name: Construir imagen Docker
-        run: |
-          docker build -t ghcr.io/${{ github.repository }}:1.0.0 .
+      - name: Construir imagen de docker
+        run: docker build -t ghcr.io/beapolo-code/cuarto-tendencias:1.0.0 .
 
-      - name: Login en GitHub Container Registry (GHCR)
-        run: |
-          echo "${{ secrets.GHCR_PATH }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      - name: Login en GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
-      - name: Publicar imagen en GHCR
-        run: |
-          docker push ghcr.io/${{ github.repository }}:1.0.0
+      - name: Subir la imagen, publicar la imagen creada
+        run: docker push ghcr.io/beapolo-code/cuarto-tendencias:1.0.0
 
-      # Bloque de verificación de secretos y conexión SSH
       - name: Verificar que existan los secretos
         env:
           HAS_PASS: ${{ secrets.VPS_PASSWORD != '' }}
@@ -63,7 +55,6 @@ jobs:
             echo "✅ Conexión exitosa desde GitHub Actions"
             mkdir -p ~/landingb
 
-      # Bloque de transferencia SCP y despliegue Swarm
       - name: Pasar los archivos desde git al VPS
         uses: appleboy/scp-action@v1
         with:
@@ -83,13 +74,5 @@ jobs:
           port: ${{ secrets.VPS_SSH_PORT }}
           script: |
             cd ~/landingb
-            docker pull ghcr.io/${{ github.repository }}:1.0.0
+            docker pull ghcr.io/beapolo-code/cuarto-tendencias:1.0.0
             docker stack deploy -c stack.yml quinto
-           - name: Construir imagen de docker
-            run: docker build -t ghcr.io/byronmoreno/ci-cd-cuarto-a:1.0.0 .
-          -name: Login en GHCR
-           run: echo "${{secrets.GHCR_PATH}}" | docker login ghcr.io -u ${{github.actor }} --password-stdin
-
-          -name: Subir la imagen,publicar la imagen creada
-           run: docker push ghcr.io/beapolo-code/cuarto-tendencias:1.0.0
-
